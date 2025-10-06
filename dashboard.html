@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CyberShield Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #111827;
+            color: #E5E7EB;
+        }
+        .card {
+            background-color: #1F2937;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #10B981;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #10B981;
+        }
+    </style>
+</head>
+<body class="p-8">
+<div class="flex flex-col md:flex-row justify-between items-center mb-8">
+<div class="flex items-center space-x-4 mb-4 md:mb-0">
+<h1 class="text-3xl font-bold text-white">CyberShield Pro</h1>
+<span class="bg-green-500 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center">
+<span class="material-icons text-sm mr-1">shield</span>
+            System Online
+        </span>
+</div>
+<nav class="flex space-x-4">
+<a class="text-gray-300 hover:text-white transition px-3 py-2 rounded-md text-sm font-medium" href="dashboard.html">Dashboard</a>
+<a class="text-gray-300 hover:text-white transition px-3 py-2 rounded-md text-sm font-medium" href="trafficmonitor.html">Traffic</a>
+<a class="text-gray-300 hover:text-white transition px-3 py-2 rounded-md text-sm font-medium" href="logs.html">Logs</a>
+<a class="bg-red-600 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-red-700 transition" href="trapsystem.html">Trap System</a>
+<a class="bg-gray-600 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition logout-btn" href="login.html">Logout</a>
+</nav>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="card md:col-span-1">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-semibold flex items-center"><span class="material-icons mr-2">dns</span>System Status</h2>
+<span class="text-sm text-gray-400">Real-time monitoring</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-gray-800 p-4 rounded-lg">
+<div class="flex items-center">
+<span class="w-3 h-3 bg-green-500 rounded-full mr-3 glow-green"></span>
+<span class="font-medium">Snort Engine</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle1" name="toggle1" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle1"></label>
+</div>
+</div>
+<div class="flex justify-between items-center bg-gray-800 p-4 rounded-lg">
+<div class="flex items-center">
+<span class="w-3 h-3 bg-green-500 rounded-full mr-3 glow-green"></span>
+<span class="font-medium">AI Detector</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle2" name="toggle2" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle2"></label>
+</div>
+</div>
+<div class="flex justify-between items-center bg-gray-800 p-4 rounded-lg">
+<div class="flex items-center">
+<span class="w-3 h-3 bg-red-500 rounded-full mr-3 glow-red"></span>
+<span class="font-medium">Trap System</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle3" name="toggle3" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle3"></label>
+</div>
+</div>
+</div>
+</div>
+<div class="card md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-semibold flex items-center"><span class="material-icons mr-2">bug_report</span>Threat Types</h2>
+<span class="text-sm text-gray-400">Last 24 hours</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center">
+<span class="w-4 h-4 bg-red-500 rounded-sm mr-3"></span>
+<span>Blocked Attacks</span>
+</div>
+<span class="font-bold">45</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center">
+<span class="w-4 h-4 bg-orange-500 rounded-sm mr-3"></span>
+<span>Malware</span>
+</div>
+<span class="font-bold">23</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center">
+<span class="w-4 h-4 bg-yellow-500 rounded-sm mr-3"></span>
+<span>Intrusion Attempts</span>
+</div>
+<span class="font-bold">18</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center">
+<span class="w-4 h-4 bg-blue-500 rounded-sm mr-3"></span>
+<span>DDoS Attacks</span>
+</div>
+<span class="font-bold">14</span>
+</div>
+</div>
+<div class="mt-6 h-32 bg-gray-700/50 rounded-lg flex items-center justify-center">
+<span class="text-gray-400">Threat Distribution Chart</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-semibold flex items-center"><span class="material-icons mr-2">trending_up</span>Severity Levels</h2>
+<span class="text-sm text-gray-400">Current threats</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span>Critical</span>
+<div class="w-1/2 bg-gray-700 rounded-full h-2.5">
+<div class="bg-red-600 h-2.5 rounded-full" style="width: 20%"></div>
+</div>
+<span class="font-bold">8</span>
+</div>
+<div class="flex items-center justify-between">
+<span>High</span>
+<div class="w-1/2 bg-gray-700 rounded-full h-2.5">
+<div class="bg-orange-500 h-2.5 rounded-full" style="width: 60%"></div>
+</div>
+<span class="font-bold">25</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Medium</span>
+<div class="w-1/2 bg-gray-700 rounded-full h-2.5">
+<div class="bg-yellow-400 h-2.5 rounded-full" style="width: 90%"></div>
+</div>
+<span class="font-bold">42</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Low</span>
+<div class="w-1/2 bg-gray-700 rounded-full h-2.5">
+<div class="bg-green-500 h-2.5 rounded-full" style="width: 75%"></div>
+</div>
+<span class="font-bold">31</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+<div class="card md:col-span-2">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-semibold flex items-center"><span class="material-icons mr-2">public</span>GeoIP Attack Map</h2>
+<span class="text-sm text-gray-400">Global threat origins</span>
+</div>
+<div class="relative">
+<img alt="World map with attack locations" class="h-64 w-full object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm0RumKDfspViU9I2tQypGsFUCq0dGXlWy_FiMAIRmHFhkUksRR1Tv7QszHbX8YuwNxICfEbEXcojJ4-6qSblnymInerpkeygd623lpyYmXrqauqzabRDbiUFG8Y5LrO5y1V0fa2zAW7Cry8Gby6Ck9wf_F7lWGCKx4CAv7x6dLk3mbWm4KS8MMdf-4soEI4gx1kPUrosUWsRRkI4P8QR-LxV7dWp6anF4AvliKgyr-JiOU1dI_U5a_AEWurLncWJrkNPzDKKvQrc"/>
+<div class="absolute top-4 left-4 bg-gray-900/70 p-3 rounded-lg text-sm space-y-2">
+<div class="flex items-center"><span class="w-3 h-3 bg-red-500 rounded-full mr-2 animate-pulse"></span>High Risk</div>
+<div class="flex items-center"><span class="w-3 h-3 bg-yellow-500 rounded-full mr-2 animate-pulse"></span>Medium Risk</div>
+<div class="flex items-center"><span class="w-3 h-3 bg-green-500 rounded-full mr-2 animate-pulse"></span>Low Risk</div>
+</div>
+<div class="absolute top-1/2 left-1/4 transform -translate-x-1/2 -translate-y-1/2">
+<div class="w-4 h-4 bg-red-500 rounded-full animate-ping"></div>
+</div>
+<div class="absolute top-1/3 left-3/4 transform -translate-x-1/2 -translate-y-1/2">
+<div class="w-3 h-3 bg-yellow-500 rounded-full animate-ping"></div>
+</div>
+<div class="absolute top-2/3 left-1/3 transform -translate-x-1/2 -translate-y-1/2">
+<div class="w-2 h-2 bg-green-500 rounded-full animate-ping"></div>
+</div>
+<div class="absolute top-1/4 right-1/4 transform translate-x-1/2 -translate-y-1/2">
+<div class="w-4 h-4 bg-red-500 rounded-full animate-ping"></div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 mt-4 text-center">
+<div class="bg-gray-800 p-4 rounded-lg">
+<div class="text-2xl font-bold text-blue-400">127</div>
+<div class="text-gray-400 mt-2">Unique IPs</div>
+</div>
+<div class="bg-gray-800 p-4 rounded-lg">
+<div class="text-2xl font-bold text-blue-400">23</div>
+<div class="text-gray-400 mt-2">Countries</div>
+</div>
+<div class="bg-gray-800 p-4 rounded-lg">
+<div class="text-2xl font-bold text-green-400">89%</div>
+<div class="text-gray-400 mt-2">Blocked</div>
+</div>
+</div>
+</div>
+<div class="card md:col-span-1">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-semibold flex items-center"><span class="material-icons mr-2">notifications_active</span>Recent Alerts</h2>
+<span class="text-sm text-gray-400">Last 5 events</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-start">
+<div class="flex flex-col items-center mr-4">
+<div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center">
+<span class="material-icons text-white">dangerous</span>
+</div>
+<div class="w-px h-12 bg-gray-700"></div>
+</div>
+<div>
+<div class="flex justify-between items-baseline">
+<p class="font-semibold text-red-400">Critical</p>
+<span class="text-xs text-gray-500">14:32:15</span>
+</div>
+<p class="text-sm text-gray-300">DDoS attack detected from 192.168.1.100</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="flex flex-col items-center mr-4">
+<div class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center">
+<span class="material-icons text-white">report_problem</span>
+</div>
+<div class="w-px h-12 bg-gray-700"></div>
+</div>
+<div>
+<div class="flex justify-between items-baseline">
+<p class="font-semibold text-orange-400">High</p>
+<span class="text-xs text-gray-500">14:26:43</span>
+</div>
+<p class="text-sm text-gray-300">Malware signature match: Trojan.Win32.Agent</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="flex flex-col items-center mr-4">
+<div class="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center">
+<span class="material-icons text-white">warning</span>
+</div>
+<div class="w-px h-12 bg-gray-700"></div>
+</div>
+<div>
+<div class="flex justify-between items-baseline">
+<p class="font-semibold text-yellow-400">Medium</p>
+<span class="text-xs text-gray-500">14:25:12</span>
+</div>
+<p class="text-sm text-gray-300">Suspicious port scan from external IP</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="flex flex-col items-center mr-4">
+<div class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center">
+<span class="material-icons text-white">report_problem</span>
+</div>
+<div class="w-px h-12 bg-gray-700"></div>
+</div>
+<div>
+<div class="flex justify-between items-baseline">
+<p class="font-semibold text-orange-400">High</p>
+<span class="text-xs text-gray-500">14:22:07</span>
+</div>
+<p class="text-sm text-gray-300">SQL injection attempt blocked</p>
+</div>
+</div>
+<div class="flex items-start">
+<div class="flex flex-col items-center mr-4">
+<div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+<span class="material-icons text-white">check_circle</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-baseline">
+<p class="font-semibold text-green-400">Low</p>
+<span class="text-xs text-gray-500">14:18:55</span>
+</div>
+<p class="text-sm text-gray-300">Failed authentication attempt</p>
+</div>
+</div>
+</div>
+<div class="text-center mt-6">
+<a class="text-blue-400 hover:text-blue-300 transition text-sm" href="#">View All Alerts <span class="material-icons align-middle text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-8">
+<div class="card text-center">
+<div class="text-4xl font-bold text-green-400">99.8%</div>
+<div class="text-gray-400 mt-2">Uptime</div>
+</div>
+<div class="card text-center">
+<div class="text-4xl font-bold text-blue-400">2.4TB</div>
+<div class="text-gray-400 mt-2">Traffic Analyzed</div>
+</div>
+<div class="card text-center">
+<div class="text-4xl font-bold text-red-400">1,247</div>
+<div class="text-gray-400 mt-2">Threats Blocked</div>
+</div>
+<div class="card text-center">
+<div class="text-4xl font-bold text-yellow-400">47ms</div>
+<div class="text-gray-400 mt-2">Avg Response</div>
+</div>
+</div>
+<script>
+// === CLEANED CYBERSHIELD DASHBOARD SCRIPT (FRONT-END ONLY) ===
+
+// NOTE: All backend logic, session checks, and API calls (fetch) have been removed
+// to prevent the automatic redirect/logout you were experiencing, as that
+// logic relies on a live server.
+
+// Function to handle showing front-end messages (kept for visual fidelity)
+function showMessage(message, type = 'info') {
+    const existingMsg = document.getElementById('message');
+    if (existingMsg) existingMsg.remove();
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.id = 'message';
+    messageDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+        z-index: 9999;
+        min-width: 250px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        ${type === 'success' ? 'background-color: #22c55e;' : 'background-color: #ef4444;'}
+    `;
+    messageDiv.textContent = message;
+    document.body.appendChild(messageDiv);
+    
+    setTimeout(() => {
+        if (messageDiv && messageDiv.parentNode) {
+            messageDiv.parentNode.removeChild(messageDiv);
+        }
+    }, 4000);
+}
+
+// Function to handle simple client-side navigation/logout
+function handleLogoutNavigation(e) {
+    e.preventDefault();
+    showMessage('Logging out...', 'info');
+    setTimeout(() => {
+        // Redirect to login.html as a simple front-end action
+        window.location.href = 'login.html';
+    }, 500);
+}
+
+// Page load event
+document.addEventListener('DOMContentLoaded', function() {
+    console.log(' CyberShield Dashboard Loaded (Front-End Only)');
+    
+    // 1. Ensure a visible logout button is present in the navigation
+    // I added a simple Logout link in the main navigation above:
+    // <a class="bg-gray-600 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-700 transition logout-btn" href="login.html">Logout</a>
+    
+    // 2. Add simple client-side navigation to the logout button
+    const logoutButtons = document.querySelectorAll('.logout-btn');
+    logoutButtons.forEach(button => {
+        button.addEventListener('click', handleLogoutNavigation);
+    });
+    
+    // 3. Prevent any immediate redirect by removing session checks
+    // The previous loadDashboard() function has been removed.
+});
+
+</script>
+
+</body></html>

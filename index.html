@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CyberShield - Firewall Management</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a2e;
+            overflow: hidden;
+            position: relative;
+        }
+        .background-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background-color: rgba(0, 255, 135, 0.2);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 20s infinite linear;
+        }
+        .particle.blue {
+            background-color: rgba(0, 191, 255, 0.2);
+        }
+        .particle.shield {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="rgba(0, 255, 135, 0.3)" width="24px" height="24px"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-color: transparent;
+        }
+        .particle.circuit {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 100 100"><g fill="none" stroke="rgba(0, 191, 255, 0.1)" stroke-width="1"><path d="M0 50 L100 50 M50 0 L50 100 M10 10 L40 10 L40 40 L10 40 Z M60 60 L90 60 L90 90 L60 90 Z M10 60 L40 90 M60 10 L90 40"/></g></svg>');
+            background-repeat: repeat;
+            width: 100px !important;
+            height: 100px !important;
+            border-radius: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+        .glowing-card {
+            background-color: rgba(23, 23, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 135, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 135, 0.1), 0 0 30px rgba(0, 255, 135, 0.1), 0 0 45px rgba(0, 191, 255, 0.1);
+        }
+        .tab-active {
+            background-color: #00ff87;
+            color: #1a1a2e;
+            box-shadow: 0 0 15px #00ff87, 0 0 20px #00ff87;
+        }
+        .tab-inactive {
+            background-color: transparent;
+            color: #00bfff;
+            border: 1px solid #00bfff;
+            box-shadow: 0 0 10px #00bfff;
+        }
+        .input-field {
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .input-field:focus-within {
+            border-color: #00ff87;
+            box-shadow: 0 0 10px rgba(0, 255, 135, 0.5);
+        }
+        .input-field input::placeholder {
+            color: #a0aec0;
+        }
+        .input-field input:focus::placeholder {
+            color: transparent;
+        }
+        .login-btn {
+            background: linear-gradient(90deg, #00ff87, #00bfff);
+            transition: all 0.3s ease;
+        }
+        .login-btn:hover {
+            box-shadow: 0 0 15px #00ff87, 0 0 25px #00bfff;
+            transform: scale(1.02);
+        }
+        .login-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 0 5px #00ff87, 0 0 10px #00bfff;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 191, 255, 0.3);
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #00ff87;
+        }
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+        .form-container {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        .form-hidden {
+            opacity: 0;
+            transform: translateX(20px);
+            position: absolute;
+            pointer-events: none;
+        }
+        .form-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .required-indicator::after {
+            content: '*';
+            color: #00ff87;
+            margin-left: 0.25rem;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<div class="background-animation"></div>
+<div class="relative z-10 w-full max-w-md p-8 space-y-6 rounded-2xl glowing-card">
+<div class="text-center">
+<div class="inline-block p-2 bg-gray-800 rounded-full" style="box-shadow: 0 0 25px rgba(0, 255, 135, 0.4);">
+<span class="material-icons text-5xl text-green-400" style="filter: drop-shadow(0 0 10px #00ff87);">shield</span>
+</div>
+<h1 class="text-3xl font-bold text-white mt-4" style="text-shadow: 0 0 8px rgba(0, 255, 135, 0.7);">CyberShield</h1>
+<p class="text-gray-400">Advanced Firewall Management System</p>
+</div>
+<div class="flex justify-center p-1 bg-gray-900/50 rounded-lg">
+<button class="w-1/2 py-2 px-4 rounded-md text-sm font-semibold transition-all duration-300 tab-active" id="login-tab">
+<span class="material-icons align-middle text-base mr-1">login</span> Login
+            </button>
+<button class="w-1/2 py-2 px-4 rounded-md text-sm font-semibold transition-all duration-300 tab-inactive" id="register-tab">
+<span class="material-icons align-middle text-base mr-1">person_add</span> Create Account
+            </button>
+</div>
+<div class="relative">
+<div class="form-container form-visible" id="login-form">
+<form action="dashboard.html" class="space-y-6">
+<div class="relative input-field rounded-lg pt-2">
+<label class="text-gray-400 text-sm absolute top-0 left-3 -translate-y-1/2 bg-[#171727] px-1 required-indicator" for="login-email">Email Address</label>
+<input class="w-full bg-transparent p-3 text-white outline-none peer" id="login-email" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="relative input-field rounded-lg pt-2">
+<label class="text-gray-400 text-sm absolute top-0 left-3 -translate-y-1/2 bg-[#171727] px-1 required-indicator" for="login-password">Password</label>
+<input class="w-full bg-transparent p-3 text-white outline-none peer" id="login-password" placeholder="Enter your password" required="" type="password"/>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<label class="text-sm text-gray-300" for="2fa-login">Enable 2FA</label>
+<label class="switch">
+<input id="2fa-login" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<a class="text-sm text-blue-400 hover:underline hover:text-blue-300" href="#">Forgot Password?</a>
+</div>
+<button class="w-full py-3 font-semibold text-gray-900 rounded-lg login-btn" type="submit">
+                        Login
+                    </button>
+</form>
+</div>
+<div class="form-container form-hidden" id="register-form">
+<form class="space-y-6">
+<div class="relative input-field rounded-lg pt-2">
+<label class="text-gray-400 text-sm absolute top-0 left-3 -translate-y-1/2 bg-[#171727] px-1 required-indicator" for="register-name">Full Name</label>
+<input class="w-full bg-transparent p-3 text-white outline-none peer" id="register-name" placeholder="Enter your full name" required="" type="text"/>
+</div>
+<div class="relative input-field rounded-lg pt-2">
+<label class="text-gray-400 text-sm absolute top-0 left-3 -translate-y-1/2 bg-[#171727] px-1 required-indicator" for="register-email">Email Address</label>
+<input class="w-full bg-transparent p-3 text-white outline-none peer" id="register-email" placeholder="Enter your email" required="" type="email"/>
+</div>
+<div class="relative input-field rounded-lg pt-2">
+<label class="text-gray-400 text-sm absolute top-0 left-3 -translate-y-1/2 bg-[#171727] px-1 required-indicator" for="register-password">Password</label>
+<input class="w-full bg-transparent p-3 text-white outline-none peer" id="register-password" placeholder="Create a password" required="" type="password"/>
+</div>
+<div class="relative input-field rounded-lg pt-2">
+<label class="text-gray-400 text-sm absolute top-0 left-3 -translate-y-1/2 bg-[#171727] px-1 required-indicator" for="confirm-password">Confirm Password</label>
+<input class="w-full bg-transparent p-3 text-white outline-none peer" id="confirm-password" placeholder="Confirm your password" required="" type="password"/>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<label class="text-sm text-gray-300" for="2fa-register">Enable 2FA</label>
+<label class="switch">
+<input id="2fa-register" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<a class="text-sm text-blue-400 hover:underline hover:text-blue-300" href="#" id="show-login">Already have an account?</a>
+</div>
+<button class="w-full py-3 font-semibold text-gray-900 rounded-lg login-btn" type="submit">
+                        Create Account
+                    </button>
+</form>
+</div>
+</div>
+</div>
+<script>
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showLoginLink = document.getElementById('show-login');
+        function switchToLogin() {
+            loginTab.classList.add('tab-active');
+            loginTab.classList.remove('tab-inactive');
+            registerTab.classList.add('tab-inactive');
+            registerTab.classList.remove('tab-active');
+            loginForm.classList.remove('form-hidden');
+            loginForm.classList.add('form-visible');
+            registerForm.classList.add('form-hidden');
+            registerForm.classList.remove('form-visible');
+        }
+        function switchToRegister() {
+            registerTab.classList.add('tab-active');
+            registerTab.classList.remove('tab-inactive');
+            loginTab.classList.add('tab-inactive');
+            loginTab.classList.remove('tab-active');
+            registerForm.classList.remove('form-hidden');
+            registerForm.classList.add('form-visible');
+            loginForm.classList.add('form-hidden');
+            loginForm.classList.remove('form-visible');
+        }
+        loginTab.addEventListener('click', switchToLogin);
+        registerTab.addEventListener('click', switchToRegister);
+        showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchToLogin();
+        });
+        // Background animation script
+        const bgAnimation = document.querySelector('.background-animation');
+        const numberOfParticles = 50;
+        for (let i = 0; i < numberOfParticles; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 50 + 20;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.animationDuration = `${Math.random() * 15 + 10}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            const type = Math.random();
+            if (type > 0.9) {
+                 particle.classList.add('shield');
+            } else if (type > 0.8) {
+                particle.classList.add('circuit');
+            } else if (type > 0.4) {
+                particle.classList.add('blue');
+            }
+            bgAnimation.appendChild(particle);
+        }
+        
+
+
+
+
+
+
+
+ </script>
+
+</body></html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CyberShield Pro - System Settings</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #E5E7EB;
+        }
+        .sidebar {
+            background-color: #1F2937;
+        }
+        .sidebar a {
+            color: #D1D5DB;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background-color: #3B82F6;
+            color: #FFFFFF;
+        }
+        .sidebar-footer {
+            border-top: 1px solid #374151;
+        }
+        .main-content {
+            background-color: #111827;
+        }
+        .card {
+            background-color: #1F2937;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .tab-button {
+            color: #9CA3AF;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .tab-button.active, .tab-button:hover {
+            color: #3B82F6;
+            border-bottom-color: #3B82F6;
+        }
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #4B5563;
+            transition: .4s;
+            border-radius: 20px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #3B82F6;
+        }
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+        .btn-primary {
+            background-color: #22C55E;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #16A34A;
+        }
+        select, input[type="text"], input[type="email"] {
+            background-color: #374151;
+            border: 1px solid #4B5563;
+            color: #E5E7EB;
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="flex h-screen">
+<aside class="sidebar w-64 flex-shrink-0 p-4 flex flex-col justify-between">
+<div>
+<div class="px-4 mb-8">
+<h1 class="text-2xl font-bold text-white">CyberShield Pro</h1>
+</div>
+<nav class="flex flex-col space-y-2">
+<a class="flex items-center p-2 rounded-lg" href="dashboard.html">
+<span class="material-icons mr-3">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center p-2 rounded-lg" href="trafficmonitor.html">
+<span class="material-icons mr-3">traffic</span>
+                    Traffic Monitor
+                </a>
+<a class="flex items-center p-2 rounded-lg" href="alerts.html">
+<span class="material-icons mr-3">notifications</span>
+                    Alerts
+                </a>
+<a class="flex items-center p-2 rounded-lg" href="detection.html">
+<span class="material-icons mr-3">build</span>
+                    Detection Engine
+                </a>
+<a class="flex items-center p-2 rounded-lg" href="logs.html">
+<span class="material-icons mr-3">description</span>
+                    Logs
+                </a>
+<a class="flex items-center p-2 rounded-lg active" href="#">
+<span class="material-icons mr-3">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center p-2 rounded-lg" href="profile.html">
+<span class="material-icons mr-3">person</span>
+                    Profile
+                </a>
+</nav>
+</div>
+<div class="sidebar-footer p-4">
+<div class="bg-gray-700 p-3 rounded-lg">
+<div class="flex items-center">
+<span class="material-icons text-green-400 mr-2">online_prediction</span>
+<span class="text-sm font-medium text-white">SYSTEM ONLINE</span>
+</div>
+<p class="text-xs text-gray-400 mt-1">Last update: 14:32:15</p>
+</div>
+</div>
+</aside>
+<main class="main-content flex-1 p-8 overflow-y-auto">
+<header class="flex justify-between items-center mb-8">
+<div>
+<h2 class="text-3xl font-bold text-white flex items-center">
+<span class="material-icons text-3xl mr-3">settings</span>System Settings
+                </h2>
+<p class="text-gray-400 mt-1">Configure firewall preferences and security options</p>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-2 text-sm">
+<span class="material-icons text-green-400 text-base">lens</span>
+<span>Configuration Mode</span>
+</div>
+<button class="btn-primary">Save Changes</button>
+</div>
+</header>
+<div id="settings-container">
+<div class="border-b border-gray-700 mb-6">
+<nav class="flex space-x-8" id="tab-nav">
+<button class="tab-button flex items-center pb-2" data-tab="system">
+<span class="material-icons mr-2">system_update_alt</span> System
+                    </button>
+<button class="tab-button flex items-center pb-2" data-tab="notifications">
+<span class="material-icons mr-2">notifications</span> Notifications
+                    </button>
+<button class="tab-button flex items-center pb-2 active" data-tab="ai-engine">
+<span class="material-icons mr-2">psychology</span> AI Engine
+                    </button>
+<button class="tab-button flex items-center pb-2" data-tab="trap-system">
+<span class="material-icons mr-2">lock_open</span> Trap System
+                    </button>
+<button class="tab-button flex items-center pb-2" data-tab="security">
+<span class="material-icons mr-2">security</span> Security
+                    </button>
+<button class="tab-button flex items-center pb-2" data-tab="backup">
+<span class="material-icons mr-2">backup</span> Backup
+                    </button>
+</nav>
+</div>
+<div class="tab-content" id="system">
+<div class="card">
+<h3 class="text-xl font-semibold text-white mb-6">System Preferences</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Theme</h4>
+<p class="text-sm text-gray-400">Switch between dark and light mode.</p>
+</div>
+<div class="flex items-center space-x-2 p-1 bg-gray-700 rounded-lg">
+<button class="px-3 py-1 rounded-md text-sm bg-blue-600 text-white">Dark</button>
+<button class="px-3 py-1 rounded-md text-sm text-gray-300">Light</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Language</h4>
+<p class="text-sm text-gray-400">Select your preferred language.</p>
+</div>
+<select class="w-48">
+<option>English</option>
+<option>Spanish</option>
+<option>French</option>
+<option>German</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-content" id="notifications">
+<div class="card">
+<h3 class="text-xl font-semibold text-white mb-6">Notification Preferences</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Email Alerts</h4>
+<p class="text-sm text-gray-400">Receive alerts via email.</p>
+</div>
+<label class="toggle-switch">
+<input checked="" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Telegram Alerts</h4>
+<p class="text-sm text-gray-400">Receive alerts via Telegram.</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Discord Alerts</h4>
+<p class="text-sm text-gray-400">Receive alerts via Discord.</p>
+</div>
+<label class="toggle-switch">
+<input checked="" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Alert Frequency</h4>
+<p class="text-sm text-gray-400">Set how often you receive alerts.</p>
+</div>
+<select class="w-48">
+<option>Immediate</option>
+<option>Hourly Digest</option>
+<option>Daily Report</option>
+</select>
+</div>
+<div class="border-t border-gray-700 pt-6">
+<h4 class="font-medium text-white mb-2">Notification Channels</h4>
+<div class="space-y-2">
+<div class="flex items-center justify-between bg-gray-800 p-2 rounded-md">
+<span class="text-sm">admin@example.com</span>
+<button class="text-red-500 hover:text-red-400"><span class="material-icons text-base">delete</span></button>
+</div>
+<div class="flex items-center justify-between bg-gray-800 p-2 rounded-md">
+<span class="text-sm">#security-alerts (Discord)</span>
+<button class="text-red-500 hover:text-red-400"><span class="material-icons text-base">delete</span></button>
+</div>
+</div>
+<div class="mt-4 flex space-x-2">
+<input class="flex-grow" placeholder="Add new channel (email, webhook...)" type="text"/>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm">Add</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-content active" id="ai-engine">
+<div class="card">
+<h3 class="text-xl font-semibold text-white mb-6 flex items-center"><span class="material-icons mr-2">psychology</span>AI Engine Controls</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Auto-Training</h4>
+<p class="text-sm text-gray-400">Automatically train AI model with new threat data.</p>
+</div>
+<label class="toggle-switch">
+<input checked="" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Confidence Threshold</h4>
+<p class="text-sm text-gray-400">Minimum confidence level for threat detection.</p>
+</div>
+<div class="w-48">
+<select class="w-full">
+<option>75%</option>
+<option selected="">85%</option>
+<option>95%</option>
+<option>99%</option>
+</select>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Auto-Block Mode</h4>
+<p class="text-sm text-gray-400">Automatically block threats above confidence threshold.</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-content" id="trap-system">
+<div class="card">
+<h3 class="text-xl font-semibold text-white mb-6">Trap System Settings</h3>
+<div class="space-y-6">
+<div>
+<h4 class="font-medium text-white mb-2">Auto-deploy Trap Types</h4>
+<p class="text-sm text-gray-400 mb-4">Choose which traps to automatically deploy.</p>
+<div class="space-y-2">
+<label class="flex items-center">
+<input checked="" class="form-checkbox bg-gray-700 border-gray-600 text-blue-600 h-5 w-5 rounded" type="checkbox"/>
+<span class="ml-2 text-white">Login Traps</span>
+</label>
+<label class="flex items-center">
+<input checked="" class="form-checkbox bg-gray-700 border-gray-600 text-blue-600 h-5 w-5 rounded" type="checkbox"/>
+<span class="ml-2 text-white">Form Traps</span>
+</label>
+<label class="flex items-center">
+<input class="form-checkbox bg-gray-700 border-gray-600 text-blue-600 h-5 w-5 rounded" type="checkbox"/>
+<span class="ml-2 text-white">Upload Traps</span>
+</label>
+</div>
+</div>
+<div class="border-t border-gray-700 pt-6">
+<h4 class="font-medium text-white mb-2">Redirect Rules for Flagged IPs</h4>
+<p class="text-sm text-gray-400 mb-4">Set where to redirect IPs that trigger traps.</p>
+<input class="w-full" placeholder="e.g., /decoy-page, http://honeypot.server" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-content" id="security">
+<div class="card">
+<h3 class="text-xl font-semibold text-white mb-6">Security Options</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Two-Factor Authentication (2FA)</h4>
+<p class="text-sm text-gray-400">Enable 2FA for user logins.</p>
+</div>
+<label class="toggle-switch">
+<input checked="" type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Session Timeout</h4>
+<p class="text-sm text-gray-400">Automatically log out users after inactivity.</p>
+</div>
+<select class="w-48">
+<option>10 minutes</option>
+<option selected="">30 minutes</option>
+<option>1 hour</option>
+<option>Never</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-content" id="backup">
+<div class="card">
+<h3 class="text-xl font-semibold text-white mb-6">Backup &amp; Data</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Download Logs &amp; Reports</h4>
+<p class="text-sm text-gray-400">Manually download system data.</p>
+</div>
+<button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm flex items-center">
+<span class="material-icons mr-2 text-base">download</span> Download
+                            </button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-medium text-white">Auto-backup to Cloud</h4>
+<p class="text-sm text-gray-400">Enable automatic daily backups to your cloud provider.</p>
+</div>
+<label class="toggle-switch">
+<input type="checkbox"/>
+<span class="slider"></span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabNav = document.getElementById('tab-nav');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabNav.addEventListener('click', function(e) {
+                const targetButton = e.target.closest('.tab-button');
+                if (!targetButton) return;
+                const tabId = targetButton.dataset.tab;
+                // Update button states
+                tabNav.querySelectorAll('.tab-button').forEach(button => {
+                    button.classList.remove('active');
+                });
+                targetButton.classList.add('active');
+                // Update content visibility
+                tabContents.forEach(content => {
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body></html>

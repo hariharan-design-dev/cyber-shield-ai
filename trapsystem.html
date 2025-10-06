@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Honeypot Control Center</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #111;
+            color: #fff;
+        }
+        .neon-text {
+            text-shadow: 0 0 5px #f0f, 0 0 10px #f0f, 0 0 20px #f0f, 0 0 40px #f0f, 0 0 80px #f0f;
+        }
+        .neon-border {
+            border: 1px solid;
+            border-image-slice: 1;
+            border-image-source: linear-gradient(to right, #f0f, #f00);
+        }
+        .neon-box {
+            box-shadow: 0 0 5px rgba(255,0,255,0.5), 0 0 10px rgba(255,0,255,0.5), 0 0 20px rgba(255,0,0,0.5);
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 12px;
+        }
+        .btn-active {
+            background-color: #0f0;
+            color: #000;
+            box-shadow: 0 0 5px #0f0, 0 0 10px #0f0;
+        }
+        .btn-disabled {
+            background-color: #333;
+            color: #888;
+        }
+        .btn-emergency {
+            background-color: #f00;
+            color: #fff;
+            box-shadow: 0 0 5px #f00, 0 0 10px #f00;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-200">
+<div class="flex h-screen">
+<aside class="w-64 bg-black p-6 flex flex-col justify-between border-r border-gray-800">
+<div>
+<div class="mb-10 text-center">
+<h1 class="text-xl font-bold text-pink-500">TRAP SYSTEM</h1>
+</div>
+<nav>
+<ul>
+<li class="mb-4">
+<a class="flex items-center text-gray-400 hover:text-white" href="dashboard.html">
+<span class="material-icons mr-3">dashboard</span>
+                                Dashboard
+                            </a>
+</li>
+<li class="mb-4">
+<a class="flex items-center bg-pink-500 text-white rounded-lg p-2" href="#">
+<span class="material-icons mr-3">shield</span>
+                                Trap Control
+                            </a>
+</li>
+<li class="mb-4">
+<a class="flex items-center text-gray-400 hover:text-white" href="#">
+<span class="material-icons mr-3">analytics</span>
+                                Analytics
+                            </a>
+</li>
+<li>
+<a class="flex items-center text-gray-400 hover:text-white" href="settings.html">
+<span class="material-icons mr-3">settings</span>
+                                Settings
+                            </a>
+</li>
+</ul>
+</nav>
+</div>
+<div class="card p-4 text-sm">
+<p class="font-bold text-green-400">
+<span class="material-icons align-middle text-green-400 text-base mr-1">fiber_manual_record</span>
+                    TRAPS ACTIVE
+                </p>
+<p class="text-gray-500">Last sync: 14:32:15</p>
+</div>
+</aside>
+<main class="flex-1 p-8">
+<header class="flex justify-between items-center mb-8">
+<h2 class="text-3xl font-bold flex items-center">
+<span class="material-icons text-pink-500 mr-4 text-4xl">bug_report</span>HONEYPOT CONTROL CENTER
+                </h2>
+<div class="flex items-center space-x-4">
+<span class="flex items-center text-green-400">
+<span class="material-icons text-sm mr-2">fiber_manual_record</span> LIVE MONITORING
+                    </span>
+<button class="btn-emergency font-bold py-2 px-4 rounded-lg">EMERGENCY STOP</button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="space-y-8">
+<div class="card p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-pink-500 flex items-center"><span class="material-icons mr-2">toggle_on</span>TRAP STATUS</h3>
+<span class="text-xs text-gray-500">SYSTEM CONTROL</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-gray-900 p-4 rounded-lg border border-gray-700">
+<span class="font-bold">HONEYPOT SYSTEM</span>
+<button class="btn-active font-bold py-1 px-4 rounded-full text-sm">ACTIVE</button>
+</div>
+<div class="flex justify-between items-center bg-gray-900 p-4 rounded-lg border border-gray-700">
+<span class="font-bold">SESSION RECORDING</span>
+<button class="btn-disabled font-bold py-1 px-4 rounded-full text-sm">DISABLED</button>
+</div>
+</div>
+</div>
+<div class="card p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-blue-400 flex items-center"><span class="material-icons mr-2">category</span>TRAP TYPES</h3>
+<span class="text-xs text-gray-500">DECOY SERVICES</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-gray-900 p-4 rounded-lg border border-red-500/50 hover:border-red-500 transition-colors">
+<div>
+<p class="font-bold flex items-center"><span class="material-icons mr-2 text-green-500 text-sm">fiber_manual_record</span>Fake Login Portal</p>
+<p class="text-xs text-gray-400">Mimics corporate login page</p>
+</div>
+<span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">47 hits</span>
+</div>
+<div class="flex justify-between items-center bg-gray-900 p-4 rounded-lg border border-red-500/50 hover:border-red-500 transition-colors">
+<div>
+<p class="font-bold flex items-center"><span class="material-icons mr-2 text-green-500 text-sm">fiber_manual_record</span>Fake Admin Panel</p>
+<p class="text-xs text-gray-400">Honeypot admin interface</p>
+</div>
+<span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">23 hits</span>
+</div>
+<div class="flex justify-between items-center bg-gray-900 p-4 rounded-lg border border-red-500/50 hover:border-red-500 transition-colors">
+<div>
+<p class="font-bold flex items-center"><span class="material-icons mr-2 text-green-500 text-sm">fiber_manual_record</span>Dummy File Uploader</p>
+<p class="text-xs text-gray-400">Fake file upload service</p>
+</div>
+<span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">12 hits</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div class="card p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-purple-400 flex items-center"><span class="material-icons mr-2">visibility</span>TRAP PREVIEW</h3>
+<span class="text-xs text-gray-500">ATTACKER VIEW</span>
+</div>
+<div class="bg-gray-800 p-8 rounded-lg border border-gray-700">
+<h4 class="text-xl font-bold text-center mb-2">Corporate Login Portal</h4>
+<p class="text-center text-gray-400 mb-6">Please enter your credentials</p>
+<div class="space-y-4">
+<input class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Username" type="text"/>
+<input class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Password" type="password"/>
+<button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md">Sign In</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card p-6 mt-8">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold text-red-500 flex items-center"><span class="material-icons mr-2">list_alt</span>INTERACTION LOG</h3>
+<span class="text-xs text-green-400">LIVE THREATS</span>
+</div>
+<div class="space-y-2">
+<div class="grid grid-cols-5 gap-4 items-center bg-gray-900 p-3 rounded-lg text-sm">
+<div>
+<p class="font-bold">203.45.67.89</p>
+<p class="text-xs text-gray-400">Login Attempt • 14:32:15</p>
+</div>
+<div class="text-gray-400">Chrome 118.0 • Russia</div>
+<div><span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">HIGH</span></div>
+<div class="col-span-2 flex justify-end space-x-2">
+<button class="bg-red-700 hover:bg-red-800 text-white text-xs font-bold py-1 px-3 rounded">BLOCK</button>
+<button class="bg-gray-600 hover:bg-gray-700 text-white text-xs font-bold py-1 px-3 rounded">IGNORE</button>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-4 items-center bg-gray-900 p-3 rounded-lg text-sm border border-red-700 neon-box">
+<div>
+<p class="font-bold">198.51.100.44</p>
+<p class="text-xs text-gray-400">Admin Access • 14:28:33</p>
+</div>
+<div class="text-gray-400">Firefox 119.0 • China</div>
+<div><span class="bg-red-800 text-white text-xs font-bold px-2 py-1 rounded">CRITICAL</span></div>
+<div class="col-span-2 flex justify-end space-x-2">
+<button class="bg-red-700 hover:bg-red-800 text-white text-xs font-bold py-1 px-3 rounded">BLOCK</button>
+<button class="bg-gray-600 hover:bg-gray-700 text-white text-xs font-bold py-1 px-3 rounded">IGNORE</button>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-4 items-center bg-gray-900 p-3 rounded-lg text-sm">
+<div>
+<p class="font-bold">172.16.254.1</p>
+<p class="text-xs text-gray-400">File Upload • 14:25:12</p>
+</div>
+<div class="text-gray-400">Edge 118.0 • Unknown</div>
+<div><span class="bg-yellow-500 text-black text-xs font-bold px-2 py-1 rounded">MEDIUM</span></div>
+<div class="col-span-2 flex justify-end space-x-2">
+<button class="bg-gray-700 text-gray-400 text-xs font-bold py-1 px-3 rounded cursor-not-allowed">BLOCKED</button>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-8 mt-8">
+<div class="card p-6 text-center neon-border border-pink-500">
+<p class="text-4xl font-bold text-pink-500">82</p>
+<p class="text-sm text-gray-400">TOTAL INTERACTIONS</p>
+</div>
+<div class="card p-6 text-center neon-border border-purple-500">
+<p class="text-4xl font-bold text-purple-500">47</p>
+<p class="text-sm text-gray-400">BLOCKED IPs</p>
+</div>
+<div class="card p-6 text-center neon-border border-yellow-500">
+<p class="text-4xl font-bold text-yellow-500">23</p>
+<p class="text-sm text-gray-400">HIGH-RISK</p>
+</div>
+<div class="card p-6 text-center neon-border border-green-500">
+<p class="text-4xl font-bold text-green-500">3.2GB</p>
+<p class="text-sm text-gray-400">DATA CAPTURED</p>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

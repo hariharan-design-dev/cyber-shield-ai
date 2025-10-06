@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CyberShield Pro - Alerts</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        .sidebar {
+            background-color: #2d3748;
+        }
+        .main-content {
+            background-color: #1a202c;
+        }
+        .card {
+            background-color: #2d3748;
+            border-radius: 0.5rem;
+        }
+        .btn-teal {
+            background-color: #008080;
+            color: white;
+        }
+        .btn-teal:hover {
+            background-color: #006666;
+        }
+        .btn-outline-teal {
+            border: 1px solid #008080;
+            color: #008080;
+        }
+        .btn-outline-teal:hover {
+            background-color: #008080;
+            color: white;
+        }
+        .table-header {
+            background-color: #1a202c;
+        }
+        .table-row:nth-child(even) {
+            background-color: #2d3748;
+        }
+        .table-row:nth-child(odd) {
+            background-color: #262f3e;
+        }
+        select, input {
+            background-color: #4a5568;
+            border: 1px solid #718096;
+            color: #e2e8f0;
+        }
+        .status-high { background-color: #e53e3e; color: white; }
+        .status-medium { background-color: #dd6b20; color: white; }
+        .status-low { background-color: #38a169; color: white; }
+    </style>
+</head>
+<body class="flex">
+<aside class="sidebar w-64 min-h-screen p-6 flex flex-col justify-between">
+<div>
+<h1 class="text-2xl font-bold mb-10">CyberShield Pro</h1>
+<nav class="space-y-4">
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white" href="dashboard.html">
+<span class="material-icons">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white" href="trafficmonitor.html">
+<span class="material-icons">traffic</span>
+<span>Traffic Monitor</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white" href="detection.html">
+<span class="material-icons">policy</span>
+<span>Detection Engine</span>
+</a>
+<a class="flex items-center space-x-2 text-white bg-gray-700 p-2 rounded-lg" href="#">
+<span class="material-icons">notifications</span>
+<span>Alerts</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white" href="logs.html">
+<span class="material-icons">description</span>
+<span>Logs</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white" href="settings.html">
+<span class="material-icons">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center space-x-2 text-gray-400 hover:text-white" href="profile.html">
+<span class="material-icons">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<div class="card p-4">
+<div class="flex items-center justify-between">
+<p class="text-sm">SYSTEM ONLINE</p>
+<div class="w-3 h-3 bg-green-500 rounded-full"></div>
+</div>
+<div class="w-full bg-gray-600 rounded-full h-1 mt-2">
+<div class="bg-teal-500 h-1 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</aside>
+<main class="main-content flex-1 p-6">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+<div class="card p-4 col-span-1 lg:col-span-2">
+<h2 class="text-lg font-semibold mb-4 flex items-center"><span class="material-icons mr-2">filter_alt</span>Filter Alerts</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div>
+<label class="text-sm font-medium text-gray-400" for="module">DETECTION MODULE</label>
+<select class="w-full mt-1 p-2 rounded-md" id="module">
+<option>All Modules</option>
+<option>Snort</option>
+<option>AI</option>
+<option>Trap</option>
+</select>
+</div>
+<div>
+<label class="text-sm font-medium text-gray-400" for="time_range">TIME RANGE</label>
+<select class="w-full mt-1 p-2 rounded-md" id="time_range">
+<option>Last 24 Hours</option>
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<div>
+<label class="text-sm font-medium text-gray-400" for="severity">SEVERITY LEVEL</label>
+<select class="w-full mt-1 p-2 rounded-md" id="severity">
+<option>All Levels</option>
+<option>Critical</option>
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+</div>
+</div>
+</div>
+<div class="card p-4">
+<h2 class="text-lg font-semibold mb-4 flex items-center"><span class="material-icons mr-2">assessment</span>Report Generator</h2>
+<div class="space-y-2">
+<button class="w-full btn-teal py-2 rounded-md flex items-center justify-center space-x-2">
+<span class="material-icons">picture_as_pdf</span>
+<span>Download Full PDF Report</span>
+</button>
+<button class="w-full btn-outline-teal py-2 rounded-md flex items-center justify-center space-x-2">
+<span class="material-icons">email</span>
+<span>Share via Email</span>
+</button>
+<button class="w-full btn-outline-teal py-2 rounded-md flex items-center justify-center space-x-2">
+<span class="material-icons">upload_file</span>
+<span>Export Security Logs</span>
+</button>
+</div>
+</div>
+</div>
+<div class="card p-6 mb-6">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-semibold flex items-center"><span class="material-icons mr-2">history</span>Recent Security Alerts</h2>
+<span class="text-sm text-gray-400">8 active alerts</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="table-header">
+<tr>
+<th class="p-3 text-sm font-semibold tracking-wide">SOURCE IP</th>
+<th class="p-3 text-sm font-semibold tracking-wide">TIMESTAMP</th>
+<th class="p-3 text-sm font-semibold tracking-wide">MODULE</th>
+<th class="p-3 text-sm font-semibold tracking-wide">SEVERITY</th>
+<th class="p-3 text-sm font-semibold tracking-wide">DESCRIPTION</th>
+<th class="p-3 text-sm font-semibold tracking-wide">STATUS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="table-row">
+<td class="p-3">192.168.1.100</td>
+<td class="p-3">14:32:15</td>
+<td class="p-3"><span class="bg-gray-600 px-2 py-1 rounded-full text-xs">Snort</span></td>
+<td class="p-3"><span class="status-high px-2 py-1 rounded-full text-xs">HIGH</span></td>
+<td class="p-3">Suspicious port scan detected</td>
+<td class="p-3"><span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs">ACTIVE</span></td>
+</tr>
+<tr class="table-row">
+<td class="p-3">203.0.113.45</td>
+<td class="p-3">14:31:58</td>
+<td class="p-3"><span class="bg-gray-600 px-2 py-1 rounded-full text-xs">AI</span></td>
+<td class="p-3"><span class="status-high px-2 py-1 rounded-full text-xs font-bold">CRITICAL</span></td>
+<td class="p-3">Malware signature match</td>
+<td class="p-3"><span class="bg-red-700 text-white px-2 py-1 rounded-full text-xs">BLOCKED</span></td>
+</tr>
+<tr class="table-row">
+<td class="p-3">198.51.100.22</td>
+<td class="p-3">14:31:42</td>
+<td class="p-3"><span class="bg-gray-600 px-2 py-1 rounded-full text-xs">Trap</span></td>
+<td class="p-3"><span class="status-medium px-2 py-1 rounded-full text-xs">MEDIUM</span></td>
+<td class="p-3">Honeypot interaction</td>
+<td class="p-3"><span class="bg-blue-500 text-white px-2 py-1 rounded-full text-xs">MONITORED</span></td>
+</tr>
+<tr class="table-row">
+<td class="p-3">172.16.0.33</td>
+<td class="p-3">14:31:25</td>
+<td class="p-3"><span class="bg-gray-600 px-2 py-1 rounded-full text-xs">Snort</span></td>
+<td class="p-3"><span class="status-low px-2 py-1 rounded-full text-xs">LOW</span></td>
+<td class="p-3">Protocol anomaly detected</td>
+<td class="p-3"><span class="bg-green-700 text-white px-2 py-1 rounded-full text-xs">LOGGED</span></td>
+</tr>
+<tr class="table-row">
+<td class="p-3">10.0.0.100</td>
+<td class="p-3">14:31:08</td>
+<td class="p-3"><span class="bg-gray-600 px-2 py-1 rounded-full text-xs">AI</span></td>
+<td class="p-3"><span class="status-high px-2 py-1 rounded-full text-xs">HIGH</span></td>
+<td class="p-3">Behavioral analysis alert</td>
+<td class="p-3"><span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs">ACTIVE</span></td>
+</tr>
+<tr class="table-row">
+<td class="p-3">195.109.108.153</td>
+<td class="p-3">14:30:52</td>
+<td class="p-3"><span class="bg-gray-600 px-2 py-1 rounded-full text-xs">Trap</span></td>
+<td class="p-3"><span class="status-high px-2 py-1 rounded-full text-xs font-bold">CRITICAL</span></td>
+<td class="p-3">Advanced persistent threat</td>
+<td class="p-3"><span class="bg-red-700 text-white px-2 py-1 rounded-full text-xs">BLOCKED</span></td>
+</tr>
+<tr class="table-row">
+<td class="p-3">192.168.1.50</td>
+<td class="p-3">14:30:35</td>
+<td class="p-3"><span class="bg-gray-600 px-2 py-1 rounded-full text-xs">Snort</span></td>
+<td class="p-3"><span class="status-medium px-2 py-1 rounded-full text-xs">MEDIUM</span></td>
+<td class="p-3">DDoS attempt detected</td>
+<td class="p-3"><span class="bg-yellow-500 text-white px-2 py-1 rounded-full text-xs">MITIGATED</span></td>
+</tr>
+<tr class="table-row">
+<td class="p-3">104.16.249.249</td>
+<td class="p-3">14:30:18</td>
+<td class="p-3"><span class="bg-gray-600 px-2 py-1 rounded-full text-xs">AI</span></td>
+<td class="p-3"><span class="status-low px-2 py-1 rounded-full text-xs">LOW</span></td>
+<td class="p-3">Anomalous traffic pattern</td>
+<td class="p-3"><span class="bg-green-700 text-white px-2 py-1 rounded-full text-xs">LOGGED</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex justify-between items-center mt-4">
+<p class="text-sm text-gray-400">Showing 1-8 of 315 alerts</p>
+<div>
+<button class="py-2 px-4 rounded-md text-sm bg-gray-700 hover:bg-gray-600 disabled:opacity-50" disabled="">Previous</button>
+<button class="ml-2 py-2 px-4 rounded-md text-sm btn-teal">Next</button>
+</div>
+</div>
+</div>
+<div class="card p-6">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-semibold flex items-center"><span class="material-icons mr-2">find_in_page</span>Past Security Reports</h2>
+<span class="text-sm text-gray-400">5 reports available</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-gray-700 pb-2">
+<div>
+<p class="font-semibold">Weekly Security Report - Week 47</p>
+<p class="text-sm text-gray-400">2024-11-25 | <span class="bg-teal-800 text-teal-200 text-xs px-2 py-1 rounded">Weekly</span> | 2.2 MB</p>
+</div>
+<a class="btn-outline-teal px-4 py-2 rounded-md text-sm" href="#">Download / View</a>
+</div>
+<div class="flex justify-between items-center border-b border-gray-700 pb-2">
+<div>
+<p class="font-semibold">Monthly Threat Analysis - November</p>
+<p class="text-sm text-gray-400">2024-12-01 | <span class="bg-teal-800 text-teal-200 text-xs px-2 py-1 rounded">Monthly</span> | 8.5 MB</p>
+</div>
+<a class="btn-outline-teal px-4 py-2 rounded-md text-sm" href="#">Download / View</a>
+</div>
+<div class="flex justify-between items-center border-b border-gray-700 pb-2">
+<div>
+<p class="font-semibold">Incident Response Report - Critical Alert</p>
+<p class="text-sm text-gray-400">2024-10-28 | <span class="bg-red-800 text-red-200 text-xs px-2 py-1 rounded">Incident</span> | 1.2 MB</p>
+</div>
+<a class="btn-outline-teal px-4 py-2 rounded-md text-sm" href="#">Download / View</a>
+</div>
+<div class="flex justify-between items-center border-b border-gray-700 pb-2">
+<div>
+<p class="font-semibold">Quarterly Security Assessment - Q3</p>
+<p class="text-sm text-gray-400">2024-10-01 | <span class="bg-teal-800 text-teal-200 text-xs px-2 py-1 rounded">Quarterly</span> | 15.3 MB</p>
+</div>
+<a class="btn-outline-teal px-4 py-2 rounded-md text-sm" href="#">Download / View</a>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="font-semibold">Weekly Security Report - Week 43</p>
+<p class="text-sm text-gray-400">2024-10-21 | <span class="bg-teal-800 text-teal-200 text-xs px-2 py-1 rounded">Weekly</span> | 2.1 MB</p>
+</div>
+<a class="btn-outline-teal px-4 py-2 rounded-md text-sm" href="#">Download / View</a>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

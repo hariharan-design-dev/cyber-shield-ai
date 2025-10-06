@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CyberShield Pro - Real-Time Traffic Monitor</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+        }
+        .bg-custom-dark {
+            background-color: #161b22;
+        }
+        .bg-custom-darker {
+            background-color: #010409;
+        }
+        .border-custom {
+            border-color: #30363d;
+        }
+        .nav-item.active {
+            background-color: #1f6feb;
+            color: white;
+        }
+        .nav-item:hover {
+            background-color: #2c313a;
+        }
+        .btn-refresh {
+            background-color: #1f6feb;
+        }
+        .btn-refresh:hover {
+            background-color: #388bfd;
+        }
+        .status-tag {
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .status-blocked { background-color: #da3633; color: white; }
+        .status-allowed { background-color: #238636; color: white; }
+        .status-suspicious { background-color: #d29922; color: black; }
+        .severity-tag {
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .severity-high { background-color: #b91c1c; color: white; }
+        .severity-medium { background-color: #ea580c; color: white; }
+        .severity-low { background-color: #16a34a; color: white; }
+        .severity-critical { background-color: #ef4444; color: white; }
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: #161b22;
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background-color: #30363d;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="flex">
+<aside class="w-64 bg-custom-dark h-screen flex flex-col justify-between p-4 fixed">
+<div>
+<div class="flex items-center space-x-2 mb-10 p-2">
+<span class="material-icons text-blue-500" style="font-size: 32px;">security</span>
+<h1 class="text-xl font-bold">CyberShield Pro</h1>
+</div>
+<nav class="space-y-2">
+<a class="nav-item flex items-center space-x-3 p-2 rounded-lg" href="dashboard.html">
+<span class="material-icons">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="nav-item active flex items-center space-x-3 p-2 rounded-lg" href="trafficmonitor.html">
+<span class="material-icons">traffic</span>
+<span>Traffic Monitor</span>
+</a>
+<a class="nav-item flex items-center space-x-3 p-2 rounded-lg" href="detection.html">
+<span class="material-icons">online_prediction</span>
+<span>Detection Engine</span>
+</a>
+<a class="nav-item flex items-center space-x-3 p-2 rounded-lg" href="alerts.html">
+<span class="material-icons">notifications</span>
+<span>Alerts</span>
+</a>
+<a class="nav-item flex items-center space-x-3 p-2 rounded-lg" href="logs.html">
+<span class="material-icons">receipt_long</span>
+<span>Logs</span>
+</a>
+<a class="nav-item flex items-center space-x-3 p-2 rounded-lg" href="settings.html">
+<span class="material-icons">settings</span>
+<span>Settings</span>
+</a>
+<a class="nav-item flex items-center space-x-3 p-2 rounded-lg" href="profile.html">
+<span class="material-icons">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</div>
+<div class="bg-gray-800 p-3 rounded-lg">
+<div class="flex items-center space-x-2 text-green-400">
+<span class="material-icons">power</span>
+<span class="font-bold">SYSTEM ONLINE</span>
+</div>
+<p class="text-xs text-gray-400 mt-1">Last update: 14:30:11</p>
+</div>
+</aside>
+<main class="flex-1 ml-64 p-8 bg-custom-darker">
+<header class="flex justify-between items-center mb-6">
+<div class="flex items-center space-x-3">
+<span class="material-icons text-blue-400" style="font-size: 32px;">shield</span>
+<h2 class="text-2xl font-bold">Real-Time Traffic Monitor</h2>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-2 text-green-400">
+<span class="material-icons text-sm animate-pulse">circle</span>
+<span>Live Feed</span>
+</div>
+<button class="btn-refresh text-white font-semibold py-2 px-4 rounded-lg flex items-center space-x-2">
+<span class="material-icons">refresh</span>
+<span>Refresh</span>
+</button>
+</div>
+</header>
+<div class="flex items-center space-x-4 mb-6">
+<div>
+<label class="text-sm font-medium text-gray-400" for="time">Time:</label>
+<select class="bg-custom-dark border border-custom rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500" id="time">
+<option>Last Hour</option>
+<option>Last 24 Hours</option>
+<option>Last 7 Days</option>
+</select>
+</div>
+<div>
+<label class="text-sm font-medium text-gray-400" for="severity">Severity:</label>
+<select class="bg-custom-dark border border-custom rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500" id="severity">
+<option>All Levels</option>
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+<option>Critical</option>
+</select>
+</div>
+<div>
+<label class="text-sm font-medium text-gray-400" for="status">Status:</label>
+<select class="bg-custom-dark border border-custom rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500" id="status">
+<option>All Status</option>
+<option>Blocked</option>
+<option>Allowed</option>
+<option>Suspicious</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-6 mb-6">
+<div class="col-span-2 bg-custom-dark p-6 rounded-lg border border-custom">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-semibold flex items-center"><span class="material-icons mr-2">bar_chart</span>Packet Volume Over Time</h3>
+<span class="text-sm text-gray-400">Packets per minute</span>
+</div>
+<div class="relative h-48">
+<div class="absolute top-0 right-0 text-xs text-gray-400">Peak: 1,750 packets at 14:31</div>
+<div class="flex items-end h-full space-x-4">
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-blue-500 rounded-t-sm" style="height: 60%;"></div>
+<span class="text-xs text-gray-400 mt-2">14:28</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-blue-500 rounded-t-sm" style="height: 80%;"></div>
+<span class="text-xs text-gray-400 mt-2">14:29</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-blue-500 rounded-t-sm" style="height: 70%;"></div>
+<span class="text-xs text-gray-400 mt-2">14:29</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-blue-500 rounded-t-sm" style="height: 90%;"></div>
+<span class="text-xs text-gray-400 mt-2">14:30</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-blue-500 rounded-t-sm" style="height: 85%;"></div>
+<span class="text-xs text-gray-400 mt-2">14:31</span>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-full bg-blue-500 rounded-t-sm" style="height: 65%;"></div>
+<span class="text-xs text-gray-400 mt-2">14:32</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-custom-dark p-6 rounded-lg border border-custom">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-semibold flex items-center"><span class="material-icons mr-2">pie_chart</span>Protocol Breakdown</h3>
+<span class="text-sm text-gray-400">Current session</span>
+</div>
+<div class="flex items-center justify-around">
+<div class="relative w-32 h-32">
+<svg class="w-full h-full" viewBox="0 0 36 36">
+<path class="text-gray-700" d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-blue-500" d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="66, 100" stroke-linecap="round" stroke-width="3"></path>
+<path class="text-green-500" d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="25, 100" stroke-dashoffset="-66" stroke-linecap="round" stroke-width="3"></path>
+<path class="text-orange-500" d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="6, 100" stroke-dashoffset="-91" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="text-2xl font-bold">100%</span>
+<span class="text-xs text-gray-400">Total</span>
+</div>
+</div>
+<div class="space-y-2 text-sm">
+<div class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-500 mr-2"></span><span>TCP</span><span class="ml-auto text-gray-400">66%</span></div>
+<div class="flex items-center"><span class="w-3 h-3 rounded-full bg-green-500 mr-2"></span><span>UDP</span><span class="ml-auto text-gray-400">25%</span></div>
+<div class="flex items-center"><span class="w-3 h-3 rounded-full bg-orange-500 mr-2"></span><span>ICMP</span><span class="ml-auto text-gray-400">6%</span></div>
+<div class="flex items-center"><span class="w-3 h-3 rounded-full bg-red-500 mr-2"></span><span>Other</span><span class="ml-auto text-gray-400">3%</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-custom-dark p-6 rounded-lg border border-custom mb-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-semibold flex items-center"><span class="material-icons mr-2">list_alt</span>Network Traffic Log</h3>
+<div class="flex items-center space-x-4">
+<span class="text-sm text-gray-400">10 entries</span>
+<a class="text-blue-400 text-sm font-medium hover:underline" href="#">Export CSV</a>
+</div>
+</div>
+<div class="overflow-y-auto max-h-96 scrollbar-thin">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-gray-400 uppercase bg-custom-darker">
+<tr>
+<th class="px-6 py-3" scope="col">Source IP</th>
+<th class="px-6 py-3" scope="col">Dest IP</th>
+<th class="px-6 py-3" scope="col">Protocol</th>
+<th class="px-6 py-3" scope="col">Port</th>
+<th class="px-6 py-3" scope="col">Timestamp</th>
+<th class="px-6 py-3" scope="col">Status</th>
+<th class="px-6 py-3" scope="col">Severity</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-custom">
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">192.168.1.100</td>
+<td class="px-6 py-4">10.0.0.5</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">TCP</span></td>
+<td class="px-6 py-4">443</td>
+<td class="px-6 py-4">14:32:15</td>
+<td class="px-6 py-4"><span class="status-tag status-blocked">Blocked</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-high">High</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">203.0.113.45</td>
+<td class="px-6 py-4">192.168.1.10</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">UDP</span></td>
+<td class="px-6 py-4">53</td>
+<td class="px-6 py-4">14:32:12</td>
+<td class="px-6 py-4"><span class="status-tag status-allowed">Allowed</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-low">Low</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">198.51.100.22</td>
+<td class="px-6 py-4">192.168.1.15</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">TCP</span></td>
+<td class="px-6 py-4">80</td>
+<td class="px-6 py-4">14:32:08</td>
+<td class="px-6 py-4"><span class="status-tag status-suspicious">Suspicious</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-medium">Medium</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">172.16.0.33</td>
+<td class="px-6 py-4">192.168.1.20</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">ICMP</span></td>
+<td class="px-6 py-4">-</td>
+<td class="px-6 py-4">14:32:05</td>
+<td class="px-6 py-4"><span class="status-tag status-blocked">Blocked</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-high">High</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">10.0.0.100</td>
+<td class="px-6 py-4">8.8.8.8</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">UDP</span></td>
+<td class="px-6 py-4">53</td>
+<td class="px-6 py-4">14:32:02</td>
+<td class="px-6 py-4"><span class="status-tag status-allowed">Allowed</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-low">Low</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">185.198.108.153</td>
+<td class="px-6 py-4">192.168.1.25</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">TCP</span></td>
+<td class="px-6 py-4">22</td>
+<td class="px-6 py-4">14:31:58</td>
+<td class="px-6 py-4"><span class="status-tag status-blocked">Blocked</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-critical">Critical</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">192.168.1.50</td>
+<td class="px-6 py-4">172.217.14.110</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">TCP</span></td>
+<td class="px-6 py-4">443</td>
+<td class="px-6 py-4">14:31:55</td>
+<td class="px-6 py-4"><span class="status-tag status-allowed">Allowed</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-low">Low</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">104.16.249.249</td>
+<td class="px-6 py-4">192.168.1.90</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">TCP</span></td>
+<td class="px-6 py-4">80</td>
+<td class="px-6 py-4">14:31:52</td>
+<td class="px-6 py-4"><span class="status-tag status-suspicious">Suspicious</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-medium">Medium</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">131.101.193.140</td>
+<td class="px-6 py-4">192.168.1.35</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">TCP</span></td>
+<td class="px-6 py-4">443</td>
+<td class="px-6 py-4">14:31:48</td>
+<td class="px-6 py-4"><span class="status-tag status-allowed">Allowed</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-low">Low</span></td>
+</tr>
+<tr class="hover:bg-gray-800">
+<td class="px-6 py-4">23.235.32.0</td>
+<td class="px-6 py-4">192.168.1.40</td>
+<td class="px-6 py-4"><span class="bg-gray-700 px-2 py-1 rounded-full text-xs">TCP</span></td>
+<td class="px-6 py-4">8080</td>
+<td class="px-6 py-4">14:31:45</td>
+<td class="px-6 py-4"><span class="status-tag status-blocked">Blocked</span></td>
+<td class="px-6 py-4"><span class="severity-tag severity-high">High</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex justify-between items-center mt-4">
+<span class="text-sm text-gray-400">Showing 1-10 of 1,247 entries</span>
+<div class="flex items-center space-x-2">
+<button class="bg-gray-700 text-gray-300 font-semibold py-2 px-4 rounded-lg hover:bg-gray-600 disabled:opacity-50" disabled="">Previous</button>
+<button class="btn-refresh text-white font-semibold py-2 px-4 rounded-lg">Next</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-6">
+<div class="bg-custom-dark p-4 rounded-lg border border-custom text-center">
+<p class="text-3xl font-bold text-blue-400">1,247</p>
+<p class="text-sm text-gray-400 mt-1">Total Connections</p>
+</div>
+<div class="bg-custom-dark p-4 rounded-lg border border-custom text-center">
+<p class="text-3xl font-bold text-red-500">89</p>
+<p class="text-sm text-gray-400 mt-1">Blocked</p>
+</div>
+<div class="bg-custom-dark p-4 rounded-lg border border-custom text-center">
+<p class="text-3xl font-bold text-yellow-500">23</p>
+<p class="text-sm text-gray-400 mt-1">Suspicious</p>
+</div>
+<div class="bg-custom-dark p-4 rounded-lg border border-custom text-center">
+<p class="text-3xl font-bold text-green-400">1.2GB</p>
+<p class="text-sm text-gray-400 mt-1">Data Volume</p>
+</div>
+</div>
+</main>
+
+</body></html>

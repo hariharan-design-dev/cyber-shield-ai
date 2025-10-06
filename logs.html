@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CyberShield Pro - Event Log Viewer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #111827;color: #E5E7EB;}
+        .sidebar {
+            background-color: #1F2937;}
+        .main-content {
+            background-color: #111827;}
+        .card {
+            background-color: #1F2937;border-radius: 0.5rem;}
+        .btn-primary {
+            background-color: #4F46E5;color: white;
+            border-radius: 0.375rem;padding: 0.5rem 1rem;
+        }
+        .btn-primary:hover {
+            background-color: #4338CA;}
+        .form-select, .form-input {
+            background-color: #374151;border: 1px solid #4B5563;color: #E5E7EB;border-radius: 0.375rem;}
+        .table-header, .table-row {
+            border-bottom: 1px solid #374151;}
+        .badge {
+            display: inline-block;
+            padding: 0.25em 0.6em;
+            font-size: 75%;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.375rem;
+        }
+        .badge-critical { background-color: #DC2626; color: white; }.badge-high { background-color: #F97316; color: white; }.badge-medium { background-color: #FBBF24; color: #1F2937; }.badge-low { background-color: #22C55E; color: white; }.action-blocked { background-color: #DC2626; color: white;}
+        .action-flagged { background-color: #F97316; color: white;}
+        .action-monitored { background-color: #3B82F6; color: white;}
+        .action-ignored { background-color: #6B7280; color: white;}
+        .action-diverted { background-color: #A855F7; color: white;}
+    </style>
+</head>
+<body class="flex h-screen">
+<aside class="sidebar w-64 p-4 flex flex-col justify-between">
+<div>
+<div class="text-2xl font-bold text-white mb-8">CyberShield Pro</div>
+<nav class="space-y-2">
+<a class="flex items-center p-2 text-gray-400 hover:bg-gray-700 hover:text-white rounded-md" href="dashboard.html">
+<span class="material-icons">dashboard</span>
+<span class="ml-3">Dashboard</span>
+</a>
+<a class="flex items-center p-2 text-gray-400 hover:bg-gray-700 hover:text-white rounded-md" href="trafficmonitor.html">
+<span class="material-icons">traffic</span>
+<span class="ml-3">Traffic Monitor</span>
+</a>
+<a class="flex items-center p-2 text-gray-400 hover:bg-gray-700 hover:text-white rounded-md" href="alerts.html">
+<span class="material-icons">notifications</span>
+<span class="ml-3">Alerts</span>
+</a>
+<a class="flex items-center p-2 text-gray-400 hover:bg-gray-700 hover:text-white rounded-md" href="detection.html">
+<span class="material-icons">shield</span>
+<span class="ml-3">Detection Engine</span>
+</a>
+<a class="flex items-center p-2 bg-gray-900 text-white rounded-md" href="#">
+<span class="material-icons">article</span>
+<span class="ml-3">Logs</span>
+</a>
+<a class="flex items-center p-2 text-gray-400 hover:bg-gray-700 hover:text-white rounded-md" href="settings.html">
+<span class="material-icons">settings</span>
+<span class="ml-3">Settings</span>
+</a>
+<a class="flex items-center p-2 text-gray-400 hover:bg-gray-700 hover:text-white rounded-md" href="profile.html">
+<span class="material-icons">person</span>
+<span class="ml-3">Profile</span>
+</a>
+</nav>
+</div>
+<div class="card p-4 text-center">
+<span class="material-icons text-green-400 text-3xl">power_settings_new</span>
+<div class="font-semibold text-white mt-2">SYSTEM ONLINE</div>
+<div class="text-xs text-gray-400">Last update: 14:32:10</div>
+</div>
+</aside>
+<main class="main-content flex-1 p-8 overflow-y-auto">
+<header class="flex justify-between items-center mb-6">
+<div>
+<h1 class="text-3xl font-bold text-white">Event Log Viewer</h1>
+<p class="text-gray-400">Forensic analysis and audit trail for security events</p>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center text-green-400">
+<span class="material-icons text-sm animate-pulse">circle</span>
+<span class="ml-2 text-sm">Live Monitoring</span>
+</div>
+<button class="btn-primary flex items-center">
+<span class="material-icons text-base mr-1">download</span>
+                    Export Logs
+                </button>
+</div>
+</header>
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+<div class="card p-6 flex flex-col items-center justify-center">
+<div class="text-4xl font-bold text-blue-400">1247</div>
+<div class="text-gray-400 mt-1">Total Entries</div>
+</div>
+<div class="card p-6 flex flex-col items-center justify-center">
+<div class="text-4xl font-bold text-yellow-400">89</div>
+<div class="text-gray-400 mt-1">Flagged Today</div>
+</div>
+<div class="card p-6 flex flex-col items-center justify-center">
+<div class="text-4xl font-bold text-red-500">156</div>
+<div class="text-gray-400 mt-1">Blocked Today</div>
+</div>
+<div class="card p-6">
+<h3 class="font-semibold text-white mb-2 text-center">Top IPs</h3>
+<ul class="text-gray-300 text-sm space-y-1 text-center">
+<li>192.168.1.100</li>
+<li>203.0.113.45</li>
+<li>198.51.100.22</li>
+</ul>
+</div>
+</section>
+<section class="card p-6 mb-6">
+<h2 class="text-xl font-semibold text-white mb-4 flex items-center">
+<span class="material-icons mr-2">filter_list</span>
+                Filter Events
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-1" for="module">MODULE</label>
+<select class="form-select w-full p-2" id="module">
+<option>All Modules</option>
+<option>AI</option>
+<option>Snort</option>
+<option>Trap</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-1" for="date-range">DATE RANGE</label>
+<select class="form-select w-full p-2" id="date-range">
+<option>Last 24 Hours</option>
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+<option>Custom Range</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-1" for="severity">SEVERITY</label>
+<select class="form-select w-full p-2" id="severity">
+<option>All Levels</option>
+<option>Critical</option>
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+</select>
+</div>
+<div class="md:col-span-1">
+<label class="block text-sm font-medium text-gray-300 mb-1" for="ip-address">IP ADDRESS</label>
+<input class="form-input w-full p-2" id="ip-address" placeholder="Filter by IP..." type="text"/>
+</div>
+<div>
+<button class="btn-primary w-full p-2 flex justify-center items-center">
+                        Apply Filters
+                    </button>
+</div>
+</div>
+</section>
+<section class="card p-6">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-semibold text-white flex items-center">
+<span class="material-icons mr-2">security</span>
+                    Security Event Log
+                </h2>
+<span class="text-sm text-gray-400">8 entries found</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-gray-400 uppercase table-header">
+<tr>
+<th class="px-4 py-3" scope="col">Timestamp</th>
+<th class="px-4 py-3" scope="col">Module</th>
+<th class="px-4 py-3" scope="col">Action</th>
+<th class="px-4 py-3" scope="col">IP Address</th>
+<th class="px-4 py-3" scope="col">Severity</th>
+<th class="px-4 py-3" scope="col">Description</th>
+<th class="px-4 py-3 text-center" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="table-row hover:bg-gray-700/50">
+<td class="px-4 py-3">2024-11-20 14:32:15</td>
+<td class="px-4 py-3"><span class="material-icons text-xs align-middle mr-1">smart_toy</span>AI</td>
+<td class="px-4 py-3"><span class="badge action-blocked">BLOCKED</span></td>
+<td class="px-4 py-3">192.168.1.100</td>
+<td class="px-4 py-3"><span class="badge badge-critical">CRITICAL</span></td>
+<td class="px-4 py-3">Malware signature detected</td>
+<td class="px-4 py-3 text-center"><button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">View Details</button></td>
+</tr>
+<tr class="table-row hover:bg-gray-700/50">
+<td class="px-4 py-3">2024-11-20 14:31:58</td>
+<td class="px-4 py-3"><span class="material-icons text-xs align-middle mr-1">bug_report</span>Snort</td>
+<td class="px-4 py-3"><span class="badge action-flagged">FLAGGED</span></td>
+<td class="px-4 py-3">203.0.113.45</td>
+<td class="px-4 py-3"><span class="badge badge-high">HIGH</span></td>
+<td class="px-4 py-3">Suspicious port scan detected</td>
+<td class="px-4 py-3 text-center"><button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">View Details</button></td>
+</tr>
+<tr class="table-row hover:bg-gray-700/50">
+<td class="px-4 py-3">2024-11-20 14:31:42</td>
+<td class="px-4 py-3"><span class="material-icons text-xs align-middle mr-1">catching_pokemon</span>Trap</td>
+<td class="px-4 py-3"><span class="badge action-monitored">MONITORED</span></td>
+<td class="px-4 py-3">198.51.100.22</td>
+<td class="px-4 py-3"><span class="badge badge-medium">MEDIUM</span></td>
+<td class="px-4 py-3">Honeypot interaction logged</td>
+<td class="px-4 py-3 text-center"><button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">View Details</button></td>
+</tr>
+<tr class="table-row hover:bg-gray-700/50">
+<td class="px-4 py-3">2024-11-20 14:31:35</td>
+<td class="px-4 py-3"><span class="material-icons text-xs align-middle mr-1">smart_toy</span>AI</td>
+<td class="px-4 py-3"><span class="badge action-ignored">IGNORED</span></td>
+<td class="px-4 py-3">172.16.0.33</td>
+<td class="px-4 py-3"><span class="badge badge-low">LOW</span></td>
+<td class="px-4 py-3">Benign DNS query pattern</td>
+<td class="px-4 py-3 text-center"><button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">View Details</button></td>
+</tr>
+<tr class="table-row hover:bg-gray-700/50">
+<td class="px-4 py-3">2024-11-20 14:31:08</td>
+<td class="px-4 py-3"><span class="material-icons text-xs align-middle mr-1">bug_report</span>Snort</td>
+<td class="px-4 py-3"><span class="badge action-blocked">BLOCKED</span></td>
+<td class="px-4 py-3">10.0.0.100</td>
+<td class="px-4 py-3"><span class="badge badge-high">HIGH</span></td>
+<td class="px-4 py-3">SQL injection attempt detected</td>
+<td class="px-4 py-3 text-center"><button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">View Details</button></td>
+</tr>
+<tr class="table-row hover:bg-gray-700/50">
+<td class="px-4 py-3">2024-11-20 14:30:52</td>
+<td class="px-4 py-3"><span class="material-icons text-xs align-middle mr-1">catching_pokemon</span>Trap</td>
+<td class="px-4 py-3"><span class="badge action-diverted">DIVERTED</span></td>
+<td class="px-4 py-3">185.199.108.153</td>
+<td class="px-4 py-3"><span class="badge badge-critical">CRITICAL</span></td>
+<td class="px-4 py-3">Advanced persistent threat</td>
+<td class="px-4 py-3 text-center"><button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">View Details</button></td>
+</tr>
+<tr class="table-row hover:bg-gray-700/50">
+<td class="px-4 py-3">2024-11-20 14:30:35</td>
+<td class="px-4 py-3"><span class="material-icons text-xs align-middle mr-1">smart_toy</span>AI</td>
+<td class="px-4 py-3"><span class="badge action-blocked">BLOCKED</span></td>
+<td class="px-4 py-3">192.168.1.50</td>
+<td class="px-4 py-3"><span class="badge badge-medium">MEDIUM</span></td>
+<td class="px-4 py-3">Spam email pattern detected</td>
+<td class="px-4 py-3 text-center"><button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">View Details</button></td>
+</tr>
+<tr class="table-row hover:bg-gray-700/50">
+<td class="px-4 py-3">2024-11-20 14:30:18</td>
+<td class="px-4 py-3"><span class="material-icons text-xs align-middle mr-1">bug_report</span>Snort</td>
+<td class="px-4 py-3"><span class="badge action-flagged">FLAGGED</span></td>
+<td class="px-4 py-3">104.16.249.249</td>
+<td class="px-4 py-3"><span class="badge badge-low">LOW</span></td>
+<td class="px-4 py-3">Unusual user agent string</td>
+<td class="px-4 py-3 text-center"><button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">View Details</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex justify-between items-center pt-4">
+<span class="text-sm text-gray-400">Showing 1-8 of 1,247 entries</span>
+<div class="flex space-x-2">
+<button class="bg-gray-600 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded-md text-sm">Previous</button>
+<button class="btn-primary font-bold py-2 px-4 rounded-md text-sm">Next</button>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed top-0 right-0 h-full w-1/3 bg-gray-800 shadow-lg p-6 transform translate-x-full transition-transform duration-300 ease-in-out" id="log-details-drawer">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-bold text-white">Log Details</h2>
+<button class="text-gray-400 hover:text-white" onclick="document.getElementById('log-details-drawer').classList.add('translate-x-full')">
+<span class="material-icons">close</span>
+</button>
+</div>
+<div class="space-y-4 text-gray-300">
+<p><strong class="text-white">Timestamp:</strong> 2024-11-20 14:32:15</p>
+<p><strong class="text-white">Action Taken:</strong> Blocked</p>
+<p><strong class="text-white">Source IP:</strong> 192.168.1.100</p>
+<p><strong class="text-white">Destination IP:</strong> 10.0.0.1</p>
+<a class="text-blue-400 hover:underline" href="#">View related alert/report</a>
+<div class="pt-4">
+<h3 class="font-semibold text-white mb-2">Full Packet Metadata</h3>
+<pre class="bg-gray-900 p-4 rounded-md text-xs overflow-x-auto">{
+  "header": {
+    "source_port": 54321,
+    "dest_port": 443,
+    "protocol": "TCP"
+  },
+  "payload_summary": "Encrypted handshake..."
+}
+                </pre>
+</div>
+</div>
+</div>
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-800 p-8 rounded-lg shadow-2xl w-96 hidden" id="export-panel">
+<h2 class="text-xl font-bold text-white mb-6 text-center">Export &amp; Share Logs</h2>
+<div class="space-y-4">
+<button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-md flex items-center justify-center">
+<span class="material-icons mr-2">description</span> Download as CSV
+            </button>
+<button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-md flex items-center justify-center">
+<span class="material-icons mr-2">code</span> Download as JSON
+            </button>
+<button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-md flex items-center justify-center">
+<span class="material-icons mr-2">picture_as_pdf</span> Download as PDF
+            </button>
+</div>
+<hr class="my-6 border-gray-600"/>
+<div>
+<label class="block text-sm font-medium text-gray-300 mb-2" for="share-email">Share via Email</label>
+<div class="flex space-x-2">
+<input class="form-input flex-grow p-2" id="share-email" placeholder="recipient@example.com" type="email"/>
+<button class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-md">
+                    Send
+                </button>
+</div>
+</div>
+</div>
+<script>
+        // Dummy script to show/hide the drawer. A real app would use a framework.
+        const viewDetailsButtons = document.querySelectorAll('.table-row button');
+        const drawer = document.getElementById('log-details-drawer');
+        viewDetailsButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                drawer.classList.remove('translate-x-full');
+            });
+        });
+    </script>
+
+</body></html>
